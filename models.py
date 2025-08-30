@@ -15,10 +15,47 @@ from art.estimators.classification import PyTorchClassifier
 # TabNet and TabTransformer
 from pytorch_tabnet.tab_model import TabNetClassifier as PytorchTabNetClassifier
 from tab_transformer_pytorch import TabTransformer
+from rtdl import FTTransformer
 
 ###############################################################################
 # MODEL DEFINITIONS
 ###############################################################################
+#Tabnet wrapper
+
+class TabNetWrapper(nn.Module):
+    def __init__(self, input_dim, num_classes=2):
+        super().__init__()
+        from pytorch_tabnet.tab_network import TabNet
+        
+        self.tabnet = TabNet(
+            input_dim=input_dim,
+            output_dim=num_classes,
+            n_d=8,
+            n_a=8,
+            n_steps=3,
+            gamma=1.3,
+            n_independent=2,
+            n_shared=2
+            # Remove problematic parameters
+        )
+
+    def forward(self, x):
+        output, M_loss = self.tabnet(x)
+        return output
+
+class FTTransformerWrapper(nn.Module):
+    def __init__(self, input_dim, num_classes=2):
+        super().__init__()
+        self.ft_transformer = FTTransformer.make_default(
+            n_num_features=input_dim,
+            cat_cardinalities=[],    # No categorical features
+            d_out=num_classes        # Add this required parameter
+        )
+    
+    def forward(self, x):
+        # FT-Transformer expects separate continuous and categorical inputs
+        return self.ft_transformer(x_num=x, x_cat=None)
+
 class MLP(nn.Module):
     def __init__(self, input_size, num_classes=2):
         super(MLP, self).__init__()
@@ -140,7 +177,7 @@ def create_and_train_model(model_name, X_train, y_train, X_test, y_test, input_d
             X_test_tensor = torch.FloatTensor(X_test).to(device)
             outputs = model(X_test_tensor)
             predictions = torch.argmax(outputs, dim=1).cpu().numpy()
-        accuracy = accuracy_score(y_test, predictions)
+        # accuracy = accuracy_score(y_test, predictions)
         
         # Wrap with ART
         classifier = PyTorchClassifier(
@@ -220,4 +257,118 @@ def create_and_train_model(model_name, X_train, y_train, X_test, y_test, input_d
     else:
         raise ValueError(f"Unsupported model: {model_name}")
     
-    return classifier 
+    return classifier
+
+
+def create_model(model_name, X_train=[], y_train=[], X_test=[], y_test=[], input_dim=0, num_classes=0, device='cpu'):
+    """Create and train a specified model."""
+    
+    if model_name.upper() == 'MLP':
+        model = MLP(input_dim, num_classes).to(device)
+        criterion = nn.CrossEntropyLoss()
+        optimizer = optim.Adam(model.parameters(), lr=0.001)
+        
+        # Create data loaders
+        train_dataset = TensorDataset(torch.FloatTensor(X_train), torch.LongTensor(y_train))
+        train_loader = DataLoader(train_dataset, batch_size=64, shuffle=True)
+        
+        # Training loop
+        model.train()
+        for epoch in range(15):
+            epoch_loss = 0
+            for batch_x, batch_y in train_loader:
+                batch_x, batch_y = batch_x.to(device), batch_y.to(device)
+                optimizer.zero_grad()
+                outputs = model(batch_x)
+                loss = criterion(outputs, batch_y)
+                loss.backward()
+                optimizer.step()
+                epoch_loss += loss.item()
+        
+        # Test accuracy
+        model.eval()
+        with torch.no_grad():
+            X_test_tensor = torch.FloatTensor(X_test).to(device)
+            outputs = model(X_test_tensor)
+            predictions = torch.argmax(outputs, dim=1).cpu().numpy()
+        # accuracy = accuracy_score(y_test, predictions)
+        
+        # Wrap with ART
+        classifier = PyTorchClassifier(
+            model=model,
+            loss=criterion,
+            optimizer=optimizer,
+            input_shape=(input_dim,),
+            nb_classes=num_classes,
+            clip_values=(X_train.min(), X_train.max()),
+            device_type=device.type
+        )
+        
+    elif model_name.upper() == 'TABNET':
+        tabnet_model = PytorchTabNetClassifier(
+            n_d=64, n_a=64, n_steps=5,
+            gamma=1.5, n_independent=2, n_shared=2,
+            lambda_sparse=1e-3, momentum=0.7, clip_value=2.,
+            optimizer_fn=torch.optim.Adam,
+            optimizer_params=dict(lr=2e-2),
+            device_name=device.type
+        )
+        
+        #tabnet_model.fit(X_train, y_train, max_epochs=15, batch_size=64, virtual_batch_size=128)
+        
+        # Test accuracy
+        #predictions = tabnet_model.predict(X_test)
+        #accuracy = accuracy_score(y_test, predictions)
+        
+        classifier = CustomTabNetClassifier(
+            model=tabnet_model,
+            clip_values=(X_train.min(), X_train.max()),
+            device_type=device.type,
+            input_dim=input_dim,
+            num_classes=num_classes
+        )
+        
+    elif model_name.upper() == 'TABTRANSFORMER':
+        model = TabTransformerWrapper(input_dim, num_classes, device).to(device)
+        criterion = nn.CrossEntropyLoss()
+        optimizer = optim.Adam(model.parameters(), lr=0.001)
+        
+        # Create data loaders
+        train_dataset = TensorDataset(torch.FloatTensor(X_train), torch.LongTensor(y_train))
+        train_loader = DataLoader(train_dataset, batch_size=64, shuffle=True)
+        
+        # Training loop
+        model.train()
+        for epoch in range(15):
+            epoch_loss = 0
+            for batch_x, batch_y in train_loader:
+                batch_x, batch_y = batch_x.to(device), batch_y.to(device)
+                optimizer.zero_grad()
+                outputs = model(batch_x)
+                loss = criterion(outputs, batch_y)
+                loss.backward()
+                optimizer.step()
+                epoch_loss += loss.item()
+        
+        # Test accuracy
+        model.eval()
+        with torch.no_grad():
+            X_test_tensor = torch.FloatTensor(X_test).to(device)
+            outputs = model(X_test_tensor)
+            predictions = torch.argmax(outputs, dim=1).cpu().numpy()
+        accuracy = accuracy_score(y_test, predictions)
+        
+        classifier = CustomTabTransformerClassifier(
+            model=model,
+            loss=criterion,
+            optimizer=optimizer,
+            input_shape=(input_dim,),
+            nb_classes=num_classes,
+            clip_values=(X_train.min(), X_train.max()),
+            device_type=device.type
+        )
+        
+    else:
+        raise ValueError(f"Unsupported model: {model_name}")
+    
+    return classifier

@@ -94,4 +94,4 @@ def load_dataset(dataset_name, test_size=0.2, random_state=42):
     print(f"Training samples: {len(X_train)}, Test samples: {len(X_test)}")
     print(f"Input dimensions: {X_train.shape[1]}")
 
-    return X_train, X_test, y_train, y_test, col_names, scaler, ht, config['num_classes'] 
+    return ds.data.features, X_train, X_test, y_train, y_test, col_names, scaler, ht, config['num_classes'] 

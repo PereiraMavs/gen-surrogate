@@ -1,0 +1,22 @@
+[
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.0,
+    "teacher_accuracy": 0.9736842105263158,
+    "student_accuracy": 0.9736842105263158,
+    "agreement": 0.9649122807017544
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.0,
+    "teacher_accuracy": 0.9824561403508771,
+    "student_accuracy": 0.9824561403508771,
+    "agreement": 0.9824561403508771
+  }
+]

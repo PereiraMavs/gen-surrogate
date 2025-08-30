@@ -1,0 +1,496 @@
+[
+  {
+    "teacher_model": "4-Layer NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 500,
+    "teacher_accuracy": 0.7579878385848535,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9864013266998342
+  },
+  {
+    "teacher_model": "4-Layer NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 500,
+    "teacher_accuracy": 0.7505804311774461,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9951354339414041
+  },
+  {
+    "teacher_model": "4-Layer NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 500,
+    "teacher_accuracy": 0.7493642896627971,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.996351575456053
+  },
+  {
+    "teacher_model": "4-Layer NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 100,
+    "teacher_accuracy": 0.756440022111664,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9872857932559425
+  },
+  {
+    "teacher_model": "4-Layer NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 100,
+    "teacher_accuracy": 0.7616362631288004,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9805417357656163
+  },
+  {
+    "teacher_model": "TabTransformer",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 100,
+    "teacher_accuracy": 0.7841901603095633,
+    "student_accuracy": 0.2549474847982311,
+    "agreement": 0.06666666666666667
+  },
+  {
+    "teacher_model": "TabTransformer",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 500,
+    "teacher_accuracy": 0.7852957435046988,
+    "student_accuracy": 0.2543946932006633,
+    "agreement": 0.06025428413488115
+  },
+  {
+    "teacher_model": "TabTransformer",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 500,
+    "teacher_accuracy": 0.7849640685461581,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9359867330016584
+  },
+  {
+    "teacher_model": "TabTransformer",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 500,
+    "teacher_accuracy": 0.7848535102266445,
+    "student_accuracy": 0.2542841348811498,
+    "agreement": 0.06489773355444997
+  },
+  {
+    "teacher_model": "MLP",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 500,
+    "teacher_accuracy": 0.8395798783858486,
+    "student_accuracy": 0.8110558319513543,
+    "agreement": 0.8945273631840795
+  },
+  {
+    "teacher_model": "MLP",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "teacher_accuracy": 0.8371475953565506,
+    "student_accuracy": 0.7994472084024323,
+    "agreement": 0.8501934770591487
+  },
+  {
+    "teacher_model": "MLP",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "teacher_accuracy": 0.8398009950248756,
+    "student_accuracy": 0.7828634604754008,
+    "agreement": 0.862244333886125
+  },
+  {
+    "teacher_model": "MLP",
+    "student_model": "TabTransformer",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "teacher_accuracy": 0.841901603095633,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.7891652846876728
+  },
+  {
+    "teacher_model": "MLP",
+    "student_model": "TabTransformer",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "teacher_accuracy": 0.8390270867882809,
+    "student_accuracy": 0.2555002763957988,
+    "agreement": 0.19834162520729684
+  },
+  {
+    "teacher_model": "FTTransformer",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "teacher_accuracy": 0.7820895522388059,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9574350469872858
+  },
+  {
+    "teacher_model": "FTTransformer",
+    "student_model": "TabTransformer",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "teacher_accuracy": 0.7966832504145936,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9167495854063018
+  },
+  {
+    "teacher_model": "FTTransformer",
+    "student_model": "TabTransformer",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 2.3,
+    "teacher_accuracy": 0.7915975677169707,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9280265339966832
+  },
+  {
+    "teacher_model": "FTTransformer",
+    "student_model": "TabTransformer",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.0,
+    "teacher_accuracy": 0.7506909894969597,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9943615257048093
+  },
+  {
+    "teacher_model": "MLP",
+    "student_model": "TabTransformer",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 13.8,
+    "teacher_accuracy": 0.8405749032614704,
+    "student_accuracy": 0.2542841348811498,
+    "agreement": 0.2025428413488115
+  },
+  {
+    "teacher_model": "MLP",
+    "student_model": "TabTransformer",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 14.099999999999998,
+    "teacher_accuracy": 0.8379215035931454,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.8055279159756772
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.8999999999999999,
+    "teacher_accuracy": 0.7579878385848535,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9857379767827529
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 2.6,
+    "teacher_accuracy": 0.7897180762852405,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9482587064676616
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.7000000000000001,
+    "teacher_accuracy": 0.7747927031509121,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9622996130458817
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.0,
+    "teacher_accuracy": 0.748922056384743,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9967938087341073
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.7000000000000001,
+    "teacher_accuracy": 0.7899391929242675,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9195135433941404
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.0,
+    "teacher_accuracy": 0.7511332227750138,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9945826423438364
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.0,
+    "teacher_accuracy": 0.750359314538419,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9953565505804312
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.6,
+    "teacher_accuracy": 0.7557766721945827,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9881702598120509
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.3,
+    "teacher_accuracy": 0.7511332227750138,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9945826423438364
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 2.4,
+    "teacher_accuracy": 0.7941404090657822,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.8865671641791045
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.3,
+    "teacher_accuracy": 0.7557766721945827,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9881702598120509
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.6,
+    "teacher_accuracy": 0.7589828634604754,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9843007186290769
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.7000000000000001,
+    "teacher_accuracy": 0.7553344389165285,
+    "student_accuracy": 0.6223327805417358,
+    "agreement": 0.8252072968490879
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.8,
+    "teacher_accuracy": 0.7786622443338861,
+    "student_accuracy": 0.700497512437811,
+    "agreement": 0.8871199557766722
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 3.9,
+    "teacher_accuracy": 0.7920398009950249,
+    "student_accuracy": 0.6692095080154782,
+    "agreement": 0.8048645660585959
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.0,
+    "teacher_accuracy": 0.7550027639579878,
+    "student_accuracy": 0.6697622996130459,
+    "agreement": 0.8539524599226092
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.0,
+    "teacher_accuracy": 0.7471531232725263,
+    "student_accuracy": 0.6246545052515202,
+    "agreement": 0.7901603095632946
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 1.7999999999999998,
+    "teacher_accuracy": 0.7852957435046988,
+    "student_accuracy": 0.4244333886124931,
+    "agreement": 0.3978993919292427
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 3.4000000000000004,
+    "teacher_accuracy": 0.7900497512437811,
+    "student_accuracy": 0.612603648424544,
+    "agreement": 0.7097844112769486
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 2.6,
+    "teacher_accuracy": 0.7928137092316196,
+    "student_accuracy": 0.5553344389165285,
+    "agreement": 0.6588170259812051
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 3.5000000000000004,
+    "teacher_accuracy": 0.7927031509121062,
+    "student_accuracy": 0.6461028192371476,
+    "agreement": 0.8076285240464345
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 3.5000000000000004,
+    "teacher_accuracy": 0.7927031509121062,
+    "student_accuracy": 0.6461028192371476,
+    "agreement": 0.8076285240464345
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 3.4000000000000004,
+    "teacher_accuracy": 0.7901603095632946,
+    "student_accuracy": 0.567053620784964,
+    "agreement": 0.7087893864013267
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 3.2,
+    "teacher_accuracy": 0.7723604201216141,
+    "student_accuracy": 0.6362631288004422,
+    "agreement": 0.7356550580431177
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 1.9,
+    "teacher_accuracy": 0.7607517965726921,
+    "student_accuracy": 0.5793255942509674,
+    "agreement": 0.69828634604754
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.6,
+    "teacher_accuracy": 0.7537866224433388,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.99126589275843
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 1.7999999999999998,
+    "teacher_accuracy": 0.7902708678828082,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9028192371475954
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 2.4,
+    "teacher_accuracy": 0.768048645660586,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.972139303482587
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.3,
+    "teacher_accuracy": 0.7511332227750138,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9945826423438364
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.0,
+    "teacher_accuracy": 0.7532338308457711,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9920398009950249
+  },
+  {
+    "teacher_model": "4-layer-NN",
+    "student_model": "MLP",
+    "epoch": 20,
+    "warm_up_samples": 1000,
+    "selected_near_boundary": 0.2,
+    "teacher_accuracy": 0.7526810392482034,
+    "student_accuracy": 0.7457158651188502,
+    "agreement": 0.9928137092316197
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "total_experiments": 20,
+  "best_fidelity": 0.7102266445550027,
+  "best_config": {
+    "input_dim": 14,
+    "latent_dim": 64,
+    "batch_size": 64,
+    "tau": 2.0,
+    "max_replay": 1000,
+    "lambda_kd": 2.0,
+    "lambda_adv": 0.3,
+    "lambda_b": 1.0,
+    "lambda_h": 2.0,
+    "alpha": 0.4,
+    "beta": 0.6
+  },
+  "top_5_configs": [
+    {
+      "fidelity": 0.7102266445550027,
+      "student_accuracy": 0.7457158651188502,
+      "boundary_pct": 100.0,
+      "config": {
+        "lambda_kd": 2.0,
+        "lambda_adv": 0.3,
+        "lambda_b": 1.0,
+        "lambda_h": 2.0,
+        "alpha": 0.4,
+        "beta": 0.6
+      },
+      "experiment_id": 1
+    },
+    {
+      "fidelity": 0.7102266445550027,
+      "student_accuracy": 0.7457158651188502,
+      "boundary_pct": 100.0,
+      "config": {
+        "lambda_kd": 2.5,
+        "lambda_adv": 0.5,
+        "lambda_b": 1.5,
+        "lambda_h": 2.0,
+        "alpha": 0.3,
+        "beta": 0.7
+      },
+      "experiment_id": 2
+    },
+    {
+      "fidelity": 0.7102266445550027,
+      "student_accuracy": 0.7457158651188502,
+      "boundary_pct": 100.0,
+      "config": {
+        "lambda_kd": 2.0,
+        "lambda_adv": 0.2,
+        "lambda_b": 1.0,
+        "lambda_h": 1.5,
+        "alpha": 0.4,
+        "beta": 0.6
+      },
+      "experiment_id": 3
+    },
+    {
+      "fidelity": 0.7102266445550027,
+      "student_accuracy": 0.7457158651188502,
+      "boundary_pct": 100.0,
+      "config": {
+        "lambda_kd": 2.0,
+        "lambda_adv": 0.2,
+        "lambda_b": 1.5,
+        "lambda_h": 1.5,
+        "alpha": 0.4,
+        "beta": 0.6
+      },
+      "experiment_id": 4
+    },
+    {
+      "fidelity": 0.7102266445550027,
+      "student_accuracy": 0.7457158651188502,
+      "boundary_pct": 100.0,
+      "config": {
+        "lambda_kd": 1.5,
+        "lambda_adv": 0.3,
+        "lambda_b": 1.0,
+        "lambda_h": 1.5,
+        "alpha": 0.4,
+        "beta": 0.7
+      },
+      "experiment_id": 5
+    }
+  ],
+  "high_fidelity_configs": [],
+  "avg_fidelity": 0.710226644555003,
+  "recommendations": "No configurations achieved target fidelity"
+}

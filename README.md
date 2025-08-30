@@ -1,68 +1,73 @@
-# Adversarially Bracketed Local Explanation (ABLE)
+# ABLE Global Surrogate Model Generator
 
-## Overview of ABLE
+## Overview
 
-Modern machine learning models—especially deep neural networks—are frequently used in critical applications but are often viewed as "black boxes" due to their limited interpretability. Local explanation methods like LIME approximate a model's behavior near a test instance with a simple surrogate model. However, such approaches can suffer from instability and poor local fidelity.
-
-**Adversarially Bracketed Local Explanation (ABLE)** is a novel approach designed to overcome these limitations by using adversarial attacks to bracket the local decision boundary. By generating adversarial pairs that enclose the decision boundary near a test instance, ABLE trains a linear surrogate model that yields stable and high-fidelity local explanations.
+**ABLE Global Surrogate Model Generator** is a novel approach for creating interpretable global surrogate models using adversarial attacks to capture decision boundaries across the entire feature space. Unlike traditional surrogate modeling approaches that rely on random sampling, ABLE uses adversarial bracketing techniques to generate high-fidelity training data that better represents the black-box model's decision boundaries.
 
 ## Approach
 
-ABLE comprises three main steps:
+The ABLE global surrogate approach comprises four main steps:
 
-### 1. Neighborhood Generation
-A set of neighborhood points is created around a test instance $x_{\text{test}}$ by adding bounded Gaussian noise. This step captures the local variations in the input space.
+### 1. Data Point Sampling
+Strategic sampling of representative points from the input dataset using methods like:
+- **Random Sampling**: Uniform random selection from the training data
+- **Diverse Sampling**: K-means clustering to find diverse representative points
 
-### 2. Adversarial Pair Generation
-For each generated neighborhood point $D$:
-- An adversarial attack finds a minimally perturbed example $A$ that flips the label.
-- A second adversarial attack then produces $A'$, which flips back to the original label of $D$.
-- The pair $(A, A')$ forms an adversarial bracket that closely encloses the relevant decision boundary for $x_{\text{test}}$.
+### 2. Neighborhood Generation  
+For each sampled point, generate a local neighborhood by adding bounded Gaussian noise to capture local variations around important regions of the feature space.
 
-### 3. Surrogate Model Training
-A simple linear model (e.g., logistic regression) is trained on the adversarial pairs. The coefficients of this surrogate model are then used to identify the top‑k important features that influence the prediction of $x_{\text{test}}$.
+### 3. Adversarial Pair Generation
+For each neighborhood point:
+- Generate adversarial examples that cross decision boundaries using attacks like PGD, FGSM, etDeepFool, or HopSkipJump
+- Create adversarial pairs that bracket decision boundaries to capture the model's behavior more accurately than random sampling
+
+### 4. Global Surrogate Training
+Train a global surrogate model (Logistic Regression or Random Forest) on the combined adversarial training data to create an interpretable approximation of the black-box model.
 
 ## Key Features
 
+- **Global Model Interpretability**: Creates interpretable surrogates that approximate black-box models globally
+- **Superior Fidelity**: Adversarial training data provides better boundary coverage than random sampling
 - **Multiple Attack Methods**: Supports PGD, FGSM, etDeepFool, and HopSkipJump attacks
+- **Flexible Surrogate Models**: Choice between Logistic Regression and Random Forest
 - **Multi-Class Support**: Works with both binary and multi-class classification problems
 - **Multiple Model Architectures**: Compatible with MLP, TabNet, and TabTransformer models
 - **Comprehensive Datasets**: Supports 6 benchmark datasets including both binary and multi-class
-- **High Fidelity**: Generates explanations with superior local fidelity compared to baseline methods
-- **Stability**: Produces more stable explanations under input perturbations
-- **Modular Architecture**: Clean separation of datasets, models, and core ABLE functionality
+- **Model Persistence**: Save and load trained global surrogate models
 
 ## Architecture & File Structure
 
-ABLE features a modular design for better maintainability and extensibility:
-
 ```
-ABLE/
+ABLE Global/
 ├── able.py          # Main ABLE implementation and CLI
-├── datasets.py      # Dataset loading and configuration
-├── models.py        # Model definitions and training
+├── datasets.py      # Dataset loading and configuration  
+├── models.py        # Black-box model definitions and training
 ├── README.md        # This documentation
 └── requirements.txt # Dependencies
 ```
 
 ### Core Modules
 
-- **`able.py`**: Main ABLE implementation containing adversarial generation and explanation logic
-- **`datasets.py`**: Handles dataset loading, preprocessing, and configuration for all supported datasets
-- **`models.py`**: Contains model definitions, training procedures, and ART wrapper classes
+- **`able.py`**: Main ABLE implementation for global surrogate model generation
+- **`datasets.py`**: Handles dataset loading, preprocessing, and configuration
+- **`models.py`**: Contains black-box model architectures and training procedures
 
 ## Supported Components
 
 ### Attack Methods
 - **PGD (Projected Gradient Descent)**: Iterative gradient-based attack with projection
-- **FGSM (Fast Gradient Sign Method)**: Single-step gradient-based attack
-- **etDeepFool**: Enhanced Targeted DeepFool specifically designed for tabular data
+- **FGSM (Fast Gradient Sign Method)**: Single-step gradient-based attack  
+- **etDeepFool**: Enhanced Targeted DeepFool for tabular data
 - **HopSkipJump**: Black-box boundary-based attack method
 
-### Model Architectures
+### Black-box Model Architectures
 - **MLP**: Multi-Layer Perceptron with batch normalization and dropout
 - **TabNet**: Attention-based tabular neural network
 - **TabTransformer**: Transformer architecture for tabular data
+
+### Surrogate Model Types
+- **Logistic Regression**: Fast, interpretable linear model
+- **Random Forest**: Tree-based ensemble model with feature importance
 
 ### Datasets
 - **Binary Classification**: credit, adult, breast_cancer, mushroom
@@ -81,168 +86,210 @@ pip install -r requirements.txt
 
 ### Basic Usage
 
-Generate an explanation for a test instance using the default PGD attack:
+Generate a global surrogate model with default parameters:
 
 ```bash
-python able.py --model MLP --dataset adult --test-index 20 --top-k 5
+python able.py --model MLP --dataset adult --sample-points 100
 ```
 
 ### Advanced Usage
 
-Use different attack methods and parameters:
+Customize sampling strategy and surrogate model:
 
 ```bash
-# Using FGSM attack
-python able.py --model TabNet --dataset car --test-index 5 --attack FGSM --top-k 3
+# Use diverse sampling with Random Forest surrogate
+python able.py --model TabNet --dataset car --sample-points 50 --sampling diverse --surrogate-model RandomForest
 
-# Using etDeepFool with custom parameters
-python able.py --model TabTransformer --dataset covertype --test-index 10 --attack ETDEEPFOOL --adversarial-pairs 30 --radius 0.8
+# Use etDeepFool attack with custom parameters
+python able.py --model MLP --dataset adult --attack ETDEEPFOOL --adversarial-pairs-per-point 5
 
-# Using HopSkipJump attack
-python able.py --model MLP --dataset mushroom --test-index 2 --attack HOPSKIPJUMP --neighbors 150
+# Save the trained global surrogate model
+python able.py --model TabTransformer --dataset covertype --save-model models/covertype_surrogate.pkl
+
+# Show detailed classification reports for test evaluation
+python able.py --model MLP --dataset adult --detailed-report
 ```
 
 ### Command Line Arguments
 
-| Argument | Type | Required | Choices | Default | Description |
-|----------|------|----------|---------|---------|-------------|
-| `--model` | str | Yes | MLP, TabNet, TabTransformer | - | Black-box model to use |
-| `--dataset` | str | Yes | credit, adult, breast_cancer, mushroom, car, covertype | - | Dataset to use |
-| `--test-index` | int | Yes | - | - | Index of test instance to explain |
-| `--attack` | str | No | PGD, FGSM, ETDEEPFOOL, HOPSKIPJUMP | PGD | Adversarial attack method |
-| `--top-k` | int | No | - | 5 | Number of top features to return |
-| `--adversarial-pairs` | int | No | - | 50 | Number of adversarial pairs to generate |
-| `--radius` | float | No | - | 0.5 | Neighborhood radius for local sampling |
-| `--neighbors` | int | No | - | 100 | Number of neighbors to generate |
-| `--device` | str | No | auto, cuda, cpu | auto | Computing device to use |
+| Argument | Type | Choices | Default | Description |
+|----------|------|---------|---------|-------------|
+| `--model` | str | MLP, TabNet, TabTransformer | - | Black-box model architecture |
+| `--dataset` | str | credit, adult, breast_cancer, mushroom, car, covertype | - | Dataset to use |
+| `--attack` | str | PGD, FGSM, ETDEEPFOOL, HOPSKIPJUMP | PGD | Adversarial attack method |
+| `--sample-points` | int | - | 100 | Number of data points to sample |
+| `--sampling` | str | random, diverse | random | Data point sampling strategy |
+| `--adversarial-pairs-per-point` | int | - | 10 | Adversarial pairs per sampled point |
+| `--neighbors-per-point` | int | - | 20 | Neighbors per sampled point |
+| `--radius` | float | - | 0.5 | Neighborhood radius |
+| `--surrogate-model` | str | LogisticRegression, RandomForest | LogisticRegression | Surrogate model type |
+| `--save-model` | str | - | None | Path to save trained surrogate model |
+| `--detailed-report` | flag | - | False | Show detailed classification reports for test evaluation |
+| `--device` | str | auto, cuda, cpu | auto | Computing device |
 
 ## Examples
 
-### Example 1: Basic ABLE Explanation
+### Example 1: Basic Global Surrogate
 ```bash
-python able.py --model MLP --dataset adult --test-index 20 --top-k 5
+python able.py --model MLP --dataset adult --sample-points 100
 ```
 
 **Output:**
 ```
-Dataset adult: 2 classes, 2 unique labels
-Training samples: 26048, Test samples: 6513
-Input dimensions: 108
+🤖 Training MLP model...
+📊 Dataset: adult
+   • Training samples: 26048
+   • Test samples: 6513
+   • Features: 108  
+   • Classes: 2
 
+🌐 GENERATING GLOBAL SURROGATE MODEL
+🚀 Starting Global ABLE Surrogate Model Generation
+   • Sampling Method: random
+   • Sample Points: 100
+   • Attack Method: PGD
+   • Adversarial Pairs per Point: 10
+   • Neighbors per Point: 20
+   • Surrogate Model: LogisticRegression
+
+📊 Sampled 100 data points
+⚡ Progress: 50.0% (50/100 points processed)
+⚡ Progress: 100.0% (100/100 points processed)
+
+🎯 Training LogisticRegression surrogate model...
+✅ Global surrogate model trained!
+   • Training fidelity: 0.9234
+
+📊 Evaluating global surrogate model on held-out test set...
+   • Test set size: 6513 samples
+   • Surrogate accuracy vs true labels: 0.8547
+   • Black-box accuracy vs true labels: 0.8721
+   • Test fidelity (surrogate vs black-box): 0.9156
+   • Surrogate precision: 0.8523
+   • Surrogate recall: 0.8547
+   • Surrogate F1-score: 0.8534
+
+🎯 GLOBAL SURROGATE MODEL RESULTS
+══════════════════════════════════════════════════════════════════════
 Dataset: adult
-Model: MLP
+Black-box Model: MLP
 Attack Method: ABLE_PGD
-Test Instance: 0
-Top-5 Features:
-  1. capital-gain: 0.0000
-  2. marital-status_Married-civ-spouse: Married-civ-spouse
-  3. education-num: 13.0000
-  4. age: 25.0000
-  5. hours-per-week: 40.0000
+Surrogate Model: LogisticRegression
+
+📈 Training Metrics:
+   • Training Data Size: 4820
+   • Adversarial Examples: 1640
+   • Neighborhood Points: 2000
+   • Successful Sample Points: 82/100
+   • Training Fidelity: 0.9234
+
+🧪 Test Set Performance:
+   • Test Set Size: 6513
+   • Black-box Accuracy: 0.8721
+   • Surrogate Accuracy: 0.8547
+   • Test Fidelity: 0.9156
+   • Surrogate Precision: 0.8523
+   • Surrogate Recall: 0.8547
+   • Surrogate F1-Score: 0.8534
+
+📊 Global Feature Importance Ranking:
+──────────────────────────────────────────────────────────────────────
+  1. capital-gain.................................. 0.285432
+  2. marital-status_Married-civ-spouse................. 0.167821
+  3. education-num..................................... 0.143567
+  4. age............................................... 0.128943
+  5. hours-per-week.................................... 0.098234
 ```
 
-### Example 2: Multi-Class Explanation
+### Example 2: Multi-Class with Random Forest
 ```bash
-python able.py --model TabNet --dataset car --test-index 5 --attack FGSM --top-k 3
-```
-
-**Output:**
-```
-Dataset car: 4 classes, 4 unique labels
-Training samples: 1382, Test samples: 346
-Input dimensions: 15
-
-Dataset: car
-Model: TabNet
-Attack Method: ABLE_FGSM
-Test Instance: 5
-Top-3 Features:
-  1. safety: high
-  2. buying: low
-  3. persons: 4
+python able.py --model TabNet --dataset car --sampling diverse --surrogate-model RandomForest --save-model car_surrogate.pkl
 ```
 
 ### Example 3: Different Attack Methods
 ```bash
-# Compare different attack methods on the same instance
-python able.py --model MLP --dataset adult --test-index 20 --attack PGD
-python able.py --model MLP --dataset adult --test-index 20 --attack FGSM
-python able.py --model MLP --dataset adult --test-index 20 --attack ETDEEPFOOL
-python able.py --model MLP --dataset adult --test-index 20 --attack HOPSKIPJUMP
+# Compare different attacks on the same dataset
+python able.py --model MLP --dataset adult --attack PGD --sample-points 50
+python able.py --model MLP --dataset adult --attack FGSM --sample-points 50  
+python able.py --model MLP --dataset adult --attack ETDEEPFOOL --sample-points 50
+python able.py --model MLP --dataset adult --attack HOPSKIPJUMP --sample-points 50
 ```
 
 ## Implementation Details
 
-### Modular Architecture
-- **Dataset Module**: Centralizes dataset configuration and preprocessing logic
-- **Model Module**: Contains all model architectures and training procedures
-- **Core ABLE**: Focuses purely on adversarial generation and explanation logic
-- **Clean Interfaces**: Well-defined APIs between modules for easy extension
+### Global Surrogate Generation Process
+1. **Strategic Sampling**: Sample representative points from training data
+2. **Neighborhood Expansion**: Generate local neighborhoods around each sampled point
+3. **Adversarial Augmentation**: Create adversarial pairs for better boundary coverage
+4. **Surrogate Training**: Train interpretable model on adversarially-augmented data
+5. **Fidelity Evaluation**: Measure how well surrogate approximates black-box model
 
 ### Data Processing
-- **Feature Transformation**: Uses RDT (Reversible Data Transforms) for automatic feature preprocessing
-- **Standardization**: Features are standardized using sklearn's StandardScaler
-- **Reverse Transformation**: Applies inverse transformations to display original meaningful feature values
-- **Type Conversion**: All data is converted to float32 for optimal performance
+- **Feature Transformation**: RDT (Reversible Data Transforms) for preprocessing
+- **Standardization**: StandardScaler for normalized features
+- **Type Optimization**: Float32 conversion for performance
 
-### Model Training
-- **Automatic Training**: Models are trained automatically when running explanations
-- **Optimized Hyperparameters**: Each model uses optimized hyperparameters for good performance
-- **Multi-Class Support**: All models support both binary and multi-class classification
+### Model Training  
+- **Automatic Training**: Black-box models trained automatically
+- **Optimized Hyperparameters**: Tuned parameters for good performance
+- **Multi-Class Support**: All models support binary and multi-class tasks
 
 ### Adversarial Generation
-- **Dual Adversarial Pairs**: Generates pairs that bracket the decision boundary
-- **Robust Implementation**: Handles failed attacks gracefully with adaptive epsilon adjustment
-- **Multiple Algorithms**: Supports gradient-based and geometric attack methods
+- **Dual Adversarial Pairs**: Pairs that bracket decision boundaries
+- **Robust Implementation**: Graceful handling of failed attacks
+- **Multiple Algorithms**: Support for different attack types
 
-### Explanation Quality
-- **Feature Ranking**: Ranks features by absolute coefficient magnitude from surrogate model
-- **Multi-Class Handling**: Properly handles multi-class logistic regression coefficients
+## Performance Characteristics
 
+### Typical Performance
+- **High Fidelity**: Superior approximation compared to random sampling
+- **Global Coverage**: Captures decision boundaries across entire feature space
+- **Interpretability**: Clear feature importance rankings
+
+### Scalability  
+- **Large Datasets**: Tested on 50K+ samples
+- **High Dimensional**: Handles 1000+ features efficiently  
+- **Memory Optimized**: Efficient memory usage
 
 ## Technical Requirements
 
 - **Python**: 3.7 or higher
 - **PyTorch**: 1.9.0 or higher
 - **CUDA**: Optional, for GPU acceleration
-- **Memory**: At least 4GB RAM (8GB recommended for larger datasets)
-- **Storage**: Minimal storage requirements (datasets downloaded automatically)
-
-## Performance Characteristics
-
-### Typical Performance
-- **Binary Classification**: High-quality explanations with stable feature rankings
-- **Multi-Class Classification**: Effective explanations across multiple classes
-
-
-### Scalability
-- **Instance Size**: Handles up to 1000+ features efficiently
-- **Dataset Size**: Tested on datasets with 50K+ samples
-- **Memory Usage**: Optimized for memory efficiency
+- **Memory**: 4GB RAM minimum (8GB recommended)
 
 ## Troubleshooting
 
-
 ### Performance Tips
 
-1. **Use GPU**: Enable CUDA for faster model training and adversarial generation
-2. **Adjust Parameters**: Tune adversarial pairs and neighborhood size for quality/speed trade-off
-3. **Choose Attack Method**: PGD or eTDeepFool generally provides best results, FGSM is fastest
+1. **Use GPU**: Enable CUDA for faster training
+2. **Adjust Sample Points**: More points = better coverage but slower training
+3. **Choose Attack Method**: PGD/etDeepFool for quality, FGSM for speed
+4. **Surrogate Selection**: Logistic Regression for speed, Random Forest for complex patterns
 
-## Extending ABLE
+### Common Issues
+
+- **Low Fidelity**: Increase sample points or adversarial pairs per point
+- **Slow Performance**: Reduce sample points or use FGSM attack
+- **Memory Issues**: Reduce batch sizes or use CPU mode
+
+## Extending ABLE Global Surrogate
 
 ### Adding New Datasets
-1. Add dataset configuration to `datasets.py` in `DATASET_CONFIG`
-2. Implement preprocessing function if needed
+1. Add configuration to `datasets.py`
+2. Implement preprocessing if needed
 
-### Adding New Models
+### Adding New Models  
 1. Define model class in `models.py`
-2. Add training logic to `create_and_train_model()` function
-3. Create ART wrapper if needed
+2. Add training logic to `create_and_train_model()`
 
 ### Adding New Attack Methods
-1. Add attack creation logic to `create_adversarial_attack()` in `able.py`
-2. Implement dual adversarial generation logic in `generate_dual_adversary()`
+1. Add to `create_adversarial_attack()` in `able.py`
+2. Implement in `generate_dual_adversary()`
+
+### Adding New Surrogate Types
+1. Add to `generate_global_surrogate_model()`
+2. Implement feature importance extraction
 
 
 

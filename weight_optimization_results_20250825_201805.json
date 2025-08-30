@@ -1,0 +1,102 @@
+{
+  "total_experiments": 2,
+  "best_fidelity": 1.0,
+  "best_config": {
+    "input_dim": 14,
+    "latent_dim": 64,
+    "batch_size": 128,
+    "tau": 2.0,
+    "max_replay": 1000,
+    "lambda_kd": 2.0,
+    "lambda_adv": 0.1,
+    "lambda_b": 2.0,
+    "lambda_h": 3.0,
+    "alpha": 0.2,
+    "beta": 0.8
+  },
+  "top_5_configs": [
+    {
+      "fidelity": 1.0,
+      "student_accuracy": 0.7457158651188502,
+      "boundary_pct": 100.0,
+      "config": {
+        "lambda_kd": 2.0,
+        "lambda_adv": 0.1,
+        "lambda_b": 2.0,
+        "lambda_h": 3.0,
+        "alpha": 0.2,
+        "beta": 0.8
+      },
+      "experiment_id": 2
+    },
+    {
+      "fidelity": 0.038474295190713104,
+      "student_accuracy": 0.7342177998894417,
+      "boundary_pct": 100.0,
+      "config": {
+        "lambda_kd": 2.0,
+        "lambda_adv": 0.3,
+        "lambda_b": 0.5,
+        "lambda_h": 2.5,
+        "alpha": 0.2,
+        "beta": 0.7
+      },
+      "experiment_id": 1
+    }
+  ],
+  "high_fidelity_configs": [
+    {
+      "fidelity": 1.0,
+      "student_accuracy": 0.7457158651188502,
+      "boundary_pct": 100.0,
+      "config": {
+        "lambda_kd": 2.0,
+        "lambda_adv": 0.1,
+        "lambda_b": 2.0,
+        "lambda_h": 3.0,
+        "alpha": 0.2,
+        "beta": 0.8
+      },
+      "experiment_id": 2
+    }
+  ],
+  "avg_fidelity": 0.5192371475953566,
+  "recommendations": {
+    "lambda_kd": {
+      "mean": 2.0,
+      "min": 2.0,
+      "max": 2.0,
+      "std": 0.0
+    },
+    "lambda_adv": {
+      "mean": 0.1,
+      "min": 0.1,
+      "max": 0.1,
+      "std": 0.0
+    },
+    "lambda_b": {
+      "mean": 2.0,
+      "min": 2.0,
+      "max": 2.0,
+      "std": 0.0
+    },
+    "lambda_h": {
+      "mean": 3.0,
+      "min": 3.0,
+      "max": 3.0,
+      "std": 0.0
+    },
+    "alpha": {
+      "mean": 0.2,
+      "min": 0.2,
+      "max": 0.2,
+      "std": 0.0
+    },
+    "beta": {
+      "mean": 0.8,
+      "min": 0.8,
+      "max": 0.8,
+      "std": 0.0
+    }
+  }
+}

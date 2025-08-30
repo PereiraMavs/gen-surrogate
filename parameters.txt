@@ -1,0 +1,8 @@
+# Adult
+alpha = 0.3
+beta = 0.7
+lambda_kd = 2.0
+lambda_adv = 0.2
+lambda_b = 3.0
+lambda_h = 3.0
+lambda_div = 0.05
